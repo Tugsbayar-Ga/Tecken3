@@ -5,7 +5,7 @@ public class Zoom : MonoBehaviour
     public bool enableZoom = true;
     public bool holdToZoom = false;
     public KeyCode zoomKey = KeyCode.Mouse1;
-    public float zoomFOV = 30.qf;
+    public float zoomFOV = 30f;
     public float fov = 60f;
     public float zoomStepTime = 5f;
 
