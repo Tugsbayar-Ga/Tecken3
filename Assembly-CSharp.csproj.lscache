@@ -56,9 +56,8 @@ Assets/
   CameraPos.cs
   PlayerConroller.cs
   PlayerMovement.cs
-  SpellData.cs
   SpellManager.cs
-  SpellMover.cs
+  SpellProjectileMover.cs
   Zoom.cs
 Temp/obj/Assembly-CSharp/.NETStandard,Version=v2.1.AssemblyAttributes.cs
 

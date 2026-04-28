@@ -1,150 +1,68 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Windows.Speech;
-using TMPro;
 
 public class SpellManager : MonoBehaviour
 {
-    [Header("Spells")]
-    public List<SpellData> spells;
+    public Transform castPoint; // CameraPos
+    public GameObject spell1; // Explosion
+    public GameObject spell2; // Lightning
+    public GameObject spell3; // Shield
+    public GameObject spell4; // Heal
+    public GameObject spell5; // Teleport youtube
+    public float castSpeed = 15f;
+    public float teleportDistance = 10f;
 
-    [Header("Cast Point")]
-    public Transform castPoint; // Assign your Camera or hand transform
-
-    [Header("UI (optional)")]
-    public TextMeshProUGUI spellFeedbackText; // shows which spell was cast
-
-    private KeywordRecognizer recognizer;
-    private Dictionary<string, SpellData> spellLookup = new();
-
-    void Start()
+    void Update()
     {
-        if (spells == null || spells.Count == 0)
-        {
-            Debug.LogWarning("SpellManager: No spells assigned!");
-            return;
-        }
-
-        var keywords = new string[spells.Count];
-        for (int i = 0; i < spells.Count; i++)
-        {
-            spellLookup[spells[i].spellName.ToLower()] = spells[i];
-            keywords[i] = spells[i].spellName;
-        }
-
-        recognizer = new KeywordRecognizer(keywords, ConfidenceLevel.Low);
-        recognizer.OnPhraseRecognized += OnPhraseRecognized;
-        recognizer.Start();
-
-        Debug.Log("Voice spell system ready! Say: " + string.Join(", ", keywords));
+        if (Input.GetKeyDown(KeyCode.Alpha1)) CastProjectile(spell1);
+        if (Input.GetKeyDown(KeyCode.Alpha2)) CastProjectile(spell2);
+        if (Input.GetKeyDown(KeyCode.Alpha3)) CastSelf(spell3);
+        if (Input.GetKeyDown(KeyCode.Alpha4)) CastSelf(spell4);
+        if (Input.GetKeyDown(KeyCode.Alpha5)) Teleport();
     }
 
-    void OnDestroy()
+    void CastProjectile(GameObject spellPrefab)
     {
-        if (recognizer != null && recognizer.IsRunning)
-        {
-            recognizer.OnPhraseRecognized -= OnPhraseRecognized;
-            recognizer.Stop();
-            recognizer.Dispose();
-        }
-    }
+        if (spellPrefab == null) return;
 
-    void OnPhraseRecognized(PhraseRecognizedEventArgs args)
-    {
-        string keyword = args.text.ToLower();
+        GameObject projectile = Instantiate(spellPrefab, castPoint.position, castPoint.rotation);
 
-        if (!spellLookup.TryGetValue(keyword, out SpellData spell))
-            return;
-
-        CastSpell(spell);
-    }
-
-    void CastSpell(SpellData spell)
-    {
-        if (spell.isSelfCast)
-            CastSelfSpell(spell);
-        else
-            CastProjectile(spell);
-
-        ShowFeedback($"✦ {spell.spellName}!");
-        Debug.Log($"Cast: {spell.spellName}");
-    }
-
-    void CastProjectile(SpellData spell)
-    {
-        if (spell.prefab == null)
-        {
-            Debug.LogWarning($"{spell.spellName}: prefab not assigned!");
-            return;
-        }
-
-        GameObject projectile = Instantiate(
-            spell.prefab,
-            castPoint.position,
-            castPoint.rotation
-        );
-
-        if (projectile.TryGetComponent<Rigidbody>(out var rb))
-        {
-            rb.linearVelocity = castPoint.forward * spell.castSpeed;
-        }
+        Rigidbody rb = projectile.GetComponent<Rigidbody>();
+        if (rb != null)
+            rb.linearVelocity = castPoint.forward * castSpeed;
         else
         {
-            var mover = projectile.AddComponent<SpellProjectileMover>();
+            SpellProjectileMover mover = projectile.AddComponent<SpellProjectileMover>();
             mover.direction = castPoint.forward;
-            mover.speed = spell.castSpeed;
+            mover.speed = castSpeed;
         }
 
         Destroy(projectile, 5f);
     }
 
-    void CastSelfSpell(SpellData spell)
+    void CastSelf(GameObject spellPrefab)
     {
-        if (spell.prefab == null)
-        {
-            Debug.LogWarning($"{spell.spellName}: prefab not assigned!");
-            return;
-        }
+        if (spellPrefab == null) return;
 
-        GameObject effect = Instantiate(
-            spell.prefab,
-            transform.position,
-            Quaternion.identity
-        );
-
-        effect.transform.SetParent(transform);
-        Destroy(effect, spell.selfCastDuration);
+        GameObject effect = Instantiate(spellPrefab, transform.position, Quaternion.identity);
+        effect.transform.parent = transform;
+        Destroy(effect, 3f);
     }
 
-    Coroutine feedbackCoroutine;
-
-    void ShowFeedback(string message)
+    void Teleport()
     {
-        if (spellFeedbackText == null) return;
+        Vector3 flatForward = new Vector3(castPoint.forward.x, 0f, castPoint.forward.z).normalized;
+        Vector3 teleportPos = transform.position + flatForward * teleportDistance;
 
-        if (feedbackCoroutine != null)
-            StopCoroutine(feedbackCoroutine);
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position, flatForward, out hit, teleportDistance))
+            teleportPos = hit.point - flatForward * 1f;
 
-        feedbackCoroutine = StartCoroutine(FeedbackRoutine(message));
-    }
+        if (spell5 != null)
+            Destroy(Instantiate(spell5, transform.position, Quaternion.identity), 2f);
 
-    IEnumerator FeedbackRoutine(string message)
-    {
-        spellFeedbackText.text = message;
-        spellFeedbackText.color = Color.white;
-        spellFeedbackText.gameObject.SetActive(true);
+        transform.position = teleportPos;
 
-        yield return new WaitForSeconds(1.5f);
-
-        float t = 0f;
-        while (t < 1f)
-        {
-            t += Time.deltaTime * 2f;
-            spellFeedbackText.color = new Color(1f, 1f, 1f, 1f - t);
-            yield return null;
-        }
-
-        spellFeedbackText.gameObject.SetActive(false);
+        if (spell5 != null)
+            Destroy(Instantiate(spell5, transform.position, Quaternion.identity), 2f);
     }
 }
