@@ -50,7 +50,7 @@ public class SpellManager : MonoBehaviour
 
     void Teleport()
     {
-        Vector3 flatForward = new Vector3(castPoint.forward.x, 0f, castPoint.forward.z).normalized;
+        Vector3 flatForward = new Vector3(castPoint.forward.x, castPoint.forward.y, castPoint.forward.z).normalized;
         Vector3 teleportPos = transform.position + flatForward * teleportDistance;
 
         RaycastHit hit;
