@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 9b21333b068a5084ba09535839bee3c8
+guid: a164e676dbbd6e54587237e619372c98
 PrefabImporter:
   externalObjects: {}
   userData: 
@@ -10,6 +10,5 @@ AssetOrigin:
   productId: 247933
   packageName: Magic Effects FREE
   packageVersion: 1.6
-  assetPath: Assets/Hovl Studio/Magic effects pack/Prefabs/Hits and explosions/Stones
-    hit.prefab
+  assetPath: Assets/Voice/Electro hit.prefab
   uploadId: 762116

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0e5709a7ddb77924090c112cf73bb98a
+guid: 1eb833340b41fb444b576c4dced8d4dc
 PrefabImporter:
   externalObjects: {}
   userData: 
@@ -10,5 +10,5 @@ AssetOrigin:
   productId: 247933
   packageName: Magic Effects FREE
   packageVersion: 1.6
-  assetPath: Assets/Hovl Studio/Magic effects pack/Prefabs/Magic circles/Freeze circle.prefab
+  assetPath: Assets/Teleport.prefab
   uploadId: 762116

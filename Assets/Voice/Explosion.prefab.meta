@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: ca6705a3f9070d14d819d179493bcfa0
+guid: 8eb503696b886e04faff8fc0f480d473
 PrefabImporter:
   externalObjects: {}
   userData: 
@@ -10,5 +10,5 @@ AssetOrigin:
   productId: 247933
   packageName: Magic Effects FREE
   packageVersion: 1.6
-  assetPath: Assets/Hovl Studio/Magic effects pack/Prefabs/Slash effects/Snow slash.prefab
+  assetPath: Assets/Magic effects pack/Prefabs/Hits and explosions/Explosion.prefab
   uploadId: 762116
